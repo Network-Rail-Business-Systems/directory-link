@@ -70,6 +70,16 @@ class DirectoryUser implements DirectoryModel
             : null;
     }
 
+    public static function index(
+        string $field = 'mail',
+    ): array {
+        return DirectoryLink::query(
+            '/user/index',
+            '',
+            $field,
+        );
+    }
+
     public static function list(
         string $term,
         string $field = 'mail',

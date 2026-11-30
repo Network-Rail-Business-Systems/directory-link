@@ -81,9 +81,13 @@ class DirectoryLink
             default => throw new DirectoryLinkException("\"$endpoint\" has not been set up for emulation"),
         };
 
+        if (str_contains($endpoint, 'index') === true) {
+            return array_column($directory, $field, 'id');
+        }
+
         if (
             $field === 'id'
-            && str_contains($endpoint, 'user/get')
+            && str_contains($endpoint, 'user/get') === true
         ) {
             $first = $directory[0];
             $first[$field] = $term;
