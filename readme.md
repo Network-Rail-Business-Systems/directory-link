@@ -78,6 +78,7 @@ You can call the following methods from any directory model:
 |--------|-------------------------------------------------------------------------------|----------------------|-------------------------------------------------------------------------------|
 | exists | string $term, string $field                                                   | bool                 | Whether the given term exists in the directory                                |
 | get    | string $term, string $field                                                   | ?DirectoryModel      | Get a single specific entry from the directory, or false if it does not exist |
+| index  | string $field = 'mail'                                                        | array<string, mixed  | Return an index of entries from the directory in $id => $field format         |
 | list   | string $term, string $field, int $page, int $per, string $sort, string $order | LengthAwarePaginator | Search for any matching entries in the directory                              |
 
 #### Querying the directory directly

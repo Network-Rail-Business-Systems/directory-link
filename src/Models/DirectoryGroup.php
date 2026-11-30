@@ -64,6 +64,16 @@ class DirectoryGroup implements DirectoryModel
             : null;
     }
 
+    public static function index(
+        string $field = 'mail',
+    ): array {
+        return DirectoryLink::query(
+            '/group/index',
+            '',
+            $field,
+        );
+    }
+
     public static function list(
         string $term,
         string $field = 'mail',

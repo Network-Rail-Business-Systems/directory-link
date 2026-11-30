@@ -44,6 +44,24 @@ class EmulateResultTest extends TestCase
         );
     }
 
+    public function testIndex(): void
+    {
+        $users = DirectoryLink::emulateResult(
+            '/user/index',
+            '',
+            'mail',
+        );
+
+        $this->assertEquals(
+            array_column(
+                config('directory-link.emulator.users'),
+                'mail',
+                'id',
+            ),
+            $users,
+        );
+    }
+
     public function testExists(): void
     {
         $user = DirectoryLink::emulateResult(
